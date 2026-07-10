@@ -62,7 +62,7 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="text-center text-xs text-gray-400 mt-6">Smart Campus System v1.0</p>
+          
         </div>
       </div>
     </div>
