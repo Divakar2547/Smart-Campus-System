@@ -55,7 +55,7 @@ const checkLateReturns = async (io) => {
         if (student.userId.phone) {
           await sendSMS(
             student.userId.phone,
-            `CampusGate Alert: ${student.userId.name} is ${minutesLate} min overdue. Expected return: ${new Date(log.expectedReturnTime).toLocaleTimeString()}`
+            `Smart Campus System Alert: ${student.userId.name} is ${minutesLate} min overdue. Expected return: ${new Date(log.expectedReturnTime).toLocaleTimeString()}`
           );
         }
       }

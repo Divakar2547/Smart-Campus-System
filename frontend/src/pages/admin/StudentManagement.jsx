@@ -15,6 +15,9 @@ export default function StudentManagement() {
   const { data, loading, refetch } = useFetch(() => adminAPI.getStudents({ type: typeFilter, limit: 50 }), [typeFilter]);
   const students = data?.data || [];
 
+  const { data: parentData } = useFetch(() => adminAPI.getUsers({ role: 'parent', limit: 100 }));
+  const parents = parentData?.data || [];
+
   const handleLinkParent = async (e) => {
     e.preventDefault();
     if (!parentId.trim()) { toast.error('Parent user ID required'); return; }
@@ -72,10 +75,11 @@ export default function StudentManagement() {
 
       <Modal open={linkModal.open} onClose={() => setLinkModal({ open: false, studentId: null })} title="Link Parent">
         <form onSubmit={handleLinkParent} className="space-y-4">
-          <p className="text-sm text-gray-600">Enter the MongoDB User ID of the parent account.</p>
-          <div><label className="form-label">Parent User ID</label>
-            <input value={parentId} onChange={(e) => setParentId(e.target.value)} className="form-input" placeholder="e.g. 65a3f..." />
-            <p className="form-error">Copy from User Management → parent user → ID</p>
+          <div><label className="form-label">Select Parent</label>
+            <select value={parentId} onChange={(e) => setParentId(e.target.value)} className="form-select">
+              <option value="">-- Select a parent --</option>
+              {parents.map(p => <option key={p._id} value={p._id}>{p.name} ({p.email})</option>)}
+            </select>
           </div>
           <div className="flex gap-3">
             <button type="submit" disabled={submitting} className="btn-primary">{submitting ? '⏳' : '🔗'} Link Parent</button>

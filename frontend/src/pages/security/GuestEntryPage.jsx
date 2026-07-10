@@ -7,7 +7,7 @@ import Modal from '../../components/common/Modal';
 import { formatDateTime } from '../../utils/helpers';
 import toast from 'react-hot-toast';
 
-const EMPTY_FORM = { name: '', phone: '', address: '', vehicleNo: '', vehicleType: 'none', purpose: '', visitingPerson: '', department: '' };
+const EMPTY_FORM = { name: '', phone: '', address: '', vehicleNo: '', vehicleType: 'none', purpose: '', visitingPerson: '', department: '', entryTime: new Date().toISOString().slice(0, 16) };
 
 export default function GuestEntryPage() {
   const [showModal, setShowModal] = useState(false);
@@ -108,6 +108,7 @@ export default function GuestEntryPage() {
             <div className="col-span-2"><label className="form-label">Purpose *</label><input name="purpose" value={form.purpose} onChange={handleChange} className="form-input" placeholder="Purpose of visit" /></div>
             <div><label className="form-label">Visiting Person</label><input name="visitingPerson" value={form.visitingPerson} onChange={handleChange} className="form-input" placeholder="Who are they meeting?" /></div>
             <div><label className="form-label">Department</label><input name="department" value={form.department} onChange={handleChange} className="form-input" placeholder="Department" /></div>
+            <div><label className="form-label">Entry Time *</label><input type="datetime-local" name="entryTime" value={form.entryTime} onChange={handleChange} className="form-input" /></div>
           </div>
           <div className="flex gap-3 pt-2">
             <button type="submit" disabled={submitting} className="btn-primary">{submitting ? '⏳' : '✅'} Log Guest Entry</button>

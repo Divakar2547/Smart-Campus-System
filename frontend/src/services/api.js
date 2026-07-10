@@ -104,6 +104,7 @@ export const adminAPI = {
   // Buses
   addBus:           (data)      => api.post('/admin/buses', data),
   updateBus:        (id, data)  => api.put(`/admin/buses/${id}`, data),
+  deleteBus:        (id)        => api.delete(`/admin/buses/${id}`),
   getBuses:         ()          => api.get('/admin/buses'),
   // Monitoring
   getRequests:      (params)    => api.get('/admin/requests', { params }),

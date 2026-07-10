@@ -26,8 +26,10 @@ const getPendingRequests = async (req, res) => {
   const { status = 'pending', type } = req.query;
   const filter = {
     studentId: { $in: studentIds },
-    'parentApproval.status': status === 'all' ? { $exists: true } : status,
   };
+  if (status !== 'all') {
+    filter['parentApproval.status'] = status;
+  }
   if (type) filter.type = type;
 
   const requests = await Request.find(filter)

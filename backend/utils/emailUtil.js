@@ -35,7 +35,7 @@ const createTransporter = () => {
 const sendEmail = async ({ to, subject, html, text }) => {
   const transporter = createTransporter();
   const mailOptions = {
-    from: `"CampusGate" <${process.env.EMAIL_USER || 'noreply@campusgate.edu'}>`,
+    from: `"Smart Campus System" <${process.env.EMAIL_USER || 'noreply@smartcampus.edu'}>`,
     to,
     subject,
     html,

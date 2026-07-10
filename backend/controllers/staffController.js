@@ -67,8 +67,8 @@ const approveRequest = async (req, res) => {
     return res.status(400).json({ message: 'Staff can only approve leave and permission requests' });
   }
 
-  // For leave, parent must approve first
-  if (request.type === 'leave' && request.parentApproval.status !== 'approved') {
+  // For leave, parent must approve first (or be not_required)
+  if (request.type === 'leave' && !['approved', 'not_required'].includes(request.parentApproval.status)) {
     return res.status(400).json({ message: 'Leave request must be parent-approved before staff approval' });
   }
 

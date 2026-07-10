@@ -34,7 +34,6 @@ const navConfig = {
     { to: '/admin/requests',       label: 'All Requests',  icon: '📋' },
     { to: '/admin/gate-logs',      label: 'Gate Logs',     icon: '📜' },
     { to: '/admin/guest-entries',  label: 'Guest Entries', icon: '🧾' },
-    { to: '/admin/audit-logs',     label: 'Audit Logs',    icon: '🔍' },
   ],
 };
 
@@ -63,8 +62,8 @@ export default function Sidebar({ open, onClose }) {
 
         {/* Logo */}
         <div className="h-16 flex items-center gap-3 px-5 border-b border-gray-100 flex-shrink-0">
-          <div className="w-8 h-8 bg-primary-700 rounded-lg flex items-center justify-center text-white font-bold text-sm">CG</div>
-          <span className="font-bold text-gray-900 text-lg">CampusGate</span>
+          <div className="w-8 h-8 bg-primary-700 rounded-lg flex items-center justify-center text-white font-bold text-sm">SC</div>
+          <span className="font-bold text-gray-900 text-lg">Smart Campus System</span>
         </div>
 
         {/* User info */}

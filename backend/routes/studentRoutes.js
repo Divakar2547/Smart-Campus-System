@@ -13,7 +13,6 @@ const {
 const { protect } = require('../middleware/auth');
 const { authorize } = require('../middleware/roleCheck');
 const upload = require('../middleware/upload');
-
 // All routes require student role
 router.use(protect, authorize('student'));
 

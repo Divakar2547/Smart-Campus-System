@@ -32,10 +32,6 @@ const applyLeave = async (req, res) => {
     return res.status(400).json({ message: 'Reason, fromDate, and toDate are required' });
   }
 
-  if (!student.parentId) {
-    return res.status(400).json({ message: 'No parent linked. Contact admin.' });
-  }
-
   const request = await Request.create({
     studentId: student._id,
     type: 'leave',
@@ -43,18 +39,20 @@ const applyLeave = async (req, res) => {
     fromDate: new Date(fromDate),
     toDate: new Date(toDate),
     attachmentUrl: req.file ? `/uploads/${req.file.filename}` : '',
-    parentApproval: { status: 'pending' },
+    parentApproval: student.parentId ? { status: 'pending' } : { status: 'not_required' },
     staffApproval: { status: 'pending' },
     finalStatus: 'pending',
   });
 
-  // Notify parent
-  await sendNotification(
-    req.app.get('io'),
-    student.parentId._id || student.parentId,
-    `${student.userId.name} has applied for leave from ${fromDate} to ${toDate}. Please review.`,
-    'info'
-  );
+  // Notify parent if linked
+  if (student.parentId) {
+    await sendNotification(
+      req.app.get('io'),
+      student.parentId._id || student.parentId,
+      `${student.userId.name} has applied for leave from ${fromDate} to ${toDate}. Please review.`,
+      'info'
+    );
+  }
 
   res.status(201).json({ success: true, data: request });
 };
@@ -76,7 +74,7 @@ const applyOuting = async (req, res) => {
   }
 
   if (!student.parentId) {
-    return res.status(400).json({ message: 'No parent linked. Contact admin.' });
+    return res.status(400).json({ message: 'No parent linked. Contact admin to link a parent before applying for outing.' });
   }
 
   const request = await Request.create({

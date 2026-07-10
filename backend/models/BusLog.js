@@ -39,6 +39,18 @@ const busLogSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    isArrivalLate: {
+      type: Boolean,
+      default: false,
+    },
+    isEarlyDeparture: {
+      type: Boolean,
+      default: false,
+    },
+    earlyDepartureReason: {
+      type: String,
+      trim: true,
+    },
   },
   { timestamps: true }
 );

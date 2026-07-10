@@ -10,6 +10,8 @@ const {
 } = require('../controllers/authController');
 const { protect } = require('../middleware/auth');
 
+const auditLog = require('../middleware/auditLogger');
+
 router.post('/login', login);
 router.get('/me', protect, getMe);
 router.put('/change-password', protect, changePassword);

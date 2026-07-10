@@ -5,7 +5,6 @@ const GateLog = require('../models/GateLog');
 const GuestEntry = require('../models/GuestEntry');
 const Bus = require('../models/Bus');
 const BusLog = require('../models/BusLog');
-const AuditLog = require('../models/AuditLog');
 
 // ─── User Management ──────────────────────────────────────────────────────────
 
@@ -116,8 +115,9 @@ const updateUser = async (req, res) => {
   if (phone) user.phone = phone;
   if (isActive !== undefined) user.isActive = isActive;
   if (role) user.role = role;
+  if (req.body.password) user.password = req.body.password;
 
-  await user.save({ validateBeforeSave: false });
+  await user.save({ validateModifiedOnly: true });
   res.json({ success: true, data: user });
 };
 
@@ -192,6 +192,16 @@ const updateBus = async (req, res) => {
   const bus = await Bus.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
   if (!bus) return res.status(404).json({ message: 'Bus not found' });
   res.json({ success: true, data: bus });
+};
+
+// @desc    Delete bus
+// @route   DELETE /api/admin/buses/:id
+// @access  Private (admin)
+const deleteBus = async (req, res) => {
+  const bus = await Bus.findById(req.params.id);
+  if (!bus) return res.status(404).json({ message: 'Bus not found' });
+  await bus.deleteOne();
+  res.json({ success: true, message: 'Bus deleted successfully' });
 };
 
 // @desc    Get all buses
@@ -344,7 +354,7 @@ const getAllBusLogs = async (req, res) => {
 module.exports = {
   createUser, createStudent, getAllUsers, getAllStudents,
   updateUser, linkParent, deleteUser,
-  addBus, updateBus, getAllBuses,
+  addBus, updateBus, deleteBus, getAllBuses,
   getDashboard, getAllRequests, getAllGateLogs, getAllGuestEntries,
   getAuditLogs, getAllBusLogs,
 };

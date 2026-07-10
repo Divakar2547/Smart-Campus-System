@@ -34,7 +34,7 @@ export default function GatePassPage() {
         {/* Header */}
         <div className="bg-primary-900 text-white px-6 py-5">
           <div className="text-3xl mb-2">🎓</div>
-          <h2 className="text-xl font-bold">CampusGate</h2>
+          <h2 className="text-xl font-bold">Smart Campus System</h2>
           <p className="text-primary-300 text-sm">Official Gate Pass</p>
         </div>
 

@@ -37,7 +37,7 @@ const sendNotification = async (io, userId, message, type = 'info') => {
     // Send email notification (fire-and-forget)
     sendEmail({
       to: user.email,
-      subject: `CampusGate Notification`,
+      subject: `Smart Campus System Notification`,
       html: buildEmailBody(user.name, message, type),
     }).catch((err) => console.error('Email send failed (non-critical):', err.message));
 
@@ -72,7 +72,7 @@ const buildEmailBody = (name, message, type) => {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background: #1e3a5f; padding: 20px; text-align: center;">
-        <h1 style="color: white; margin: 0;">🎓 CampusGate</h1>
+        <h1 style="color: white; margin: 0;">🎓 Smart Campus System</h1>
         <p style="color: #94a3b8; margin: 5px 0 0;">Smart Campus Access System</p>
       </div>
       <div style="padding: 30px; background: #f8fafc;">
@@ -82,12 +82,12 @@ const buildEmailBody = (name, message, type) => {
           <p style="margin: 0; color: #1e293b; font-size: 15px;">${message}</p>
         </div>
         <p style="font-size: 13px; color: #94a3b8;">
-          This is an automated message from CampusGate. Please do not reply.
+          This is an automated message from Smart Campus System. Please do not reply.
         </p>
       </div>
       <div style="background: #e2e8f0; padding: 12px; text-align: center;">
         <p style="margin: 0; font-size: 12px; color: #64748b;">
-          © ${new Date().getFullYear()} CampusGate. All rights reserved.
+          © ${new Date().getFullYear()} Smart Campus System. All rights reserved.
         </p>
       </div>
     </div>

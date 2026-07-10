@@ -42,7 +42,6 @@ import BusManagement from './pages/admin/BusManagement';
 import AdminRequests from './pages/admin/AdminRequests';
 import AdminGateLogs from './pages/admin/AdminGateLogs';
 import AdminGuestEntries from './pages/admin/AdminGuestEntries';
-import AuditLogs from './pages/admin/AuditLogs';
 
 // Route guard
 const ProtectedRoute = ({ children, roles }) => {
@@ -129,7 +128,6 @@ export default function App() {
         <Route path="requests" element={<AdminRequests />} />
         <Route path="gate-logs" element={<AdminGateLogs />} />
         <Route path="guest-entries" element={<AdminGuestEntries />} />
-        <Route path="audit-logs" element={<AuditLogs />} />
       </Route>
 
       {/* Catch all */}

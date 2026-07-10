@@ -308,22 +308,18 @@ const getGateLogs = async (req, res) => {
 // @route   POST /api/security/guests
 // @access  Private (security)
 const addGuestEntry = async (req, res) => {
-  const { name, phone, address, vehicleNo, vehicleType, purpose, visitingPerson, department } = req.body;
+  const { name, phone, address, vehicleNo, vehicleType, purpose, visitingPerson, department, entryTime } = req.body;
 
   if (!name || !phone || !address || !purpose) {
     return res.status(400).json({ message: 'Name, phone, address, and purpose are required' });
   }
 
   const entry = await GuestEntry.create({
-    name,
-    phone,
-    address,
+    name, phone, address,
     vehicleNo: vehicleNo || '',
     vehicleType: vehicleType || 'none',
-    purpose,
-    visitingPerson,
-    department,
-    entryTime: new Date(),
+    purpose, visitingPerson, department,
+    entryTime: entryTime ? new Date(entryTime) : new Date(),
     loggedBy: req.user._id,
   });
 
@@ -387,7 +383,26 @@ const logBusActivity = async (req, res) => {
   const bus = await Bus.findById(req.params.busId);
   if (!bus) return res.status(404).json({ message: 'Bus not found' });
 
-  const { actualArrival, actualDeparture, passengerCount, notes } = req.body;
+  const { actualArrival, actualDeparture, passengerCount, notes, earlyDepartureReason } = req.body;
+
+  // Helper: calculate delay in minutes from HH:MM scheduled time
+  const calcDelay = (actualDate, scheduledHHMM) => {
+    if (!actualDate || !scheduledHHMM) return 0;
+    const actual = new Date(actualDate);
+    const [h, m] = scheduledHHMM.split(':').map(Number);
+    const scheduled = new Date(actual);
+    scheduled.setHours(h, m, 0, 0);
+    return Math.round((actual - scheduled) / 60000); // positive = late, negative = early
+  };
+
+  const arrivalDelay = calcDelay(actualArrival, bus.scheduledArrival);
+  const departureDelay = calcDelay(actualDeparture, bus.scheduledDeparture);
+  const isArrivalLate = arrivalDelay > 0;
+  const isEarlyDeparture = departureDelay < 0;
+
+  if (isEarlyDeparture && !earlyDepartureReason) {
+    return res.status(400).json({ message: 'Reason is required when bus departs before scheduled time' });
+  }
 
   // Check if a log already exists for today
   const today = new Date();
@@ -401,9 +416,9 @@ const logBusActivity = async (req, res) => {
   });
 
   if (busLog) {
-    // Update existing log
-    if (actualArrival) busLog.actualArrival = new Date(actualArrival);
-    if (actualDeparture) busLog.actualDeparture = new Date(actualDeparture);
+    if (actualArrival) { busLog.actualArrival = new Date(actualArrival); busLog.arrivalDelay = arrivalDelay; busLog.isArrivalLate = isArrivalLate; }
+    if (actualDeparture) { busLog.actualDeparture = new Date(actualDeparture); busLog.departureDelay = departureDelay; busLog.isEarlyDeparture = isEarlyDeparture; }
+    if (earlyDepartureReason) busLog.earlyDepartureReason = earlyDepartureReason;
     if (passengerCount !== undefined) busLog.passengerCount = passengerCount;
     if (notes) busLog.notes = notes;
     await busLog.save();
@@ -413,6 +428,9 @@ const logBusActivity = async (req, res) => {
       logDate: new Date(),
       actualArrival: actualArrival ? new Date(actualArrival) : undefined,
       actualDeparture: actualDeparture ? new Date(actualDeparture) : undefined,
+      arrivalDelay, departureDelay,
+      isArrivalLate, isEarlyDeparture,
+      earlyDepartureReason: earlyDepartureReason || '',
       passengerCount: passengerCount || 0,
       notes,
       loggedBy: req.user._id,

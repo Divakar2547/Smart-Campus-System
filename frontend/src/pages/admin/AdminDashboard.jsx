@@ -80,7 +80,6 @@ export default function AdminDashboard() {
               { to: '/admin/users', icon: '👥', label: 'Users', desc: 'Manage all users' },
               { to: '/admin/students', icon: '👩‍🎓', label: 'Students', desc: 'Student profiles' },
               { to: '/admin/buses', icon: '🚌', label: 'Buses', desc: 'Transport fleet' },
-              { to: '/admin/audit-logs', icon: '🔍', label: 'Audit Logs', desc: 'System activity' },
               { to: '/admin/gate-logs', icon: '📜', label: 'Gate Logs', desc: 'Entry/exit records' },
               { to: '/admin/guest-entries', icon: '🧾', label: 'Guests', desc: 'Visitor records' },
             ].map(l => (

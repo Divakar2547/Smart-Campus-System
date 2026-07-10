@@ -44,7 +44,7 @@ app.use('/api/admin', require('./routes/adminRoutes'));
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'CampusGate API running', timestamp: new Date().toISOString() });
+  res.json({ status: 'Smart Campus System API running', timestamp: new Date().toISOString() });
 });
 
 // 404 handler
@@ -74,7 +74,7 @@ const { startLateReturnMonitor } = require('./utils/alertUtil');
 
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
-  console.log(`CampusGate server running on port ${PORT}`);
+  console.log(`Smart Campus System server running on port ${PORT}`);
   // Start background job: check late returns every 15 min
   startLateReturnMonitor(io);
 });
